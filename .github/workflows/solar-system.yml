@@ -28,9 +28,10 @@ jobs:
           run: npm install
     
         - name: Unit Testing
-          run: npm test
+          run: npm test 123
           
         - name: Archive Test Result
+          if: always()
           uses: actions/upload-artifact@v4
           with:
             name: Mocha-Test-Result
