@@ -76,7 +76,6 @@ jobs:
       needs: [unit-testing, code-coverage]
       if: always()
       permissions:
-        contents: read
         packages: write
       steps:
         - name: Checkout Repository
