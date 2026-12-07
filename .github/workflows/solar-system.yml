@@ -88,10 +88,12 @@ jobs:
             registry: ghcr.io
             username: ${{ secrets.DOCKERHUB_USERNAME}}
             password: ${{ secrets.DOCKERHUB_TOKEN}}
-        
+        - name: Lowercase owner
+          run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
+
         - name: Docker Build and Push
           uses: docker/build-push-action@v4
           with:
             context: .
             push: true
-            tags: ghcr.op/${{ secrets.DOCKERHUB_USERNAME }}/solar-systems:${{ github.sha }}
+            tags: ghcr.io/${{ env.OWNER }}/solar-systems:${{ github.sha }}
